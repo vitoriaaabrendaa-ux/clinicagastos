@@ -2,7 +2,7 @@
    forms.js — janelas de cadastro e ações
    ========================================================= */
 const bd = document.getElementById('bd'), modal = document.getElementById('modal');
-function abrir(html){ modal.innerHTML = html; bd.classList.add('on'); modal.scrollTop = 0; const f = modal.querySelector('input:not([type=hidden]),select,textarea'); if(f && window.innerWidth>860) f.focus(); }
+function abrir(html){ modal.classList.remove('largo'); modal.innerHTML = html; bd.classList.add('on'); modal.scrollTop = 0; const f = modal.querySelector('input:not([type=hidden]),select,textarea'); if(f && window.innerWidth>860) f.focus(); }
 function fechar(){ bd.classList.remove('on'); }
 bd.addEventListener('mousedown', e=>{ if(e.target===bd) fechar(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') fechar(); });
@@ -542,7 +542,7 @@ async function salvarArq(id){
 
 /* ---------- comuns ---------- */
 async function excluir(tabela, id){
-  const nomes = {marcos:'esta data',evento_custos:'este custo do evento',gastos:'este gasto',categorias:'esta categoria',previsoes:'este orçamento',fornecedores:'este fornecedor',arquivos:'este arquivo',recorrencias:'esta recorrência (os gastos já lançados ficam)',metas:'este produto'};
+  const nomes = {marcos:'esta data',evento_custos:'este custo do evento',gastos:'este gasto',categorias:'esta categoria',previsoes:'este orçamento',fornecedores:'este fornecedor',arquivos:'este arquivo',recorrencias:'esta recorrência (os gastos já lançados ficam)',metas:'este produto',candidatos:'esta candidatura'};
   if(!confirm(`Excluir ${nomes[tabela]||'este item'}? Não dá para desfazer.`)) return;
   if(await remover(tabela, id)){ fechar(); render(); aviso('Excluído.'); } else render();
 }

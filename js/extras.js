@@ -433,6 +433,8 @@ function buscar(){
       c=>[c.descricao, `${DB.eventos.find(e=>e.id===c.evento_id)?.nome||'evento'}${c.fornecedor?' · '+c.fornecedor:''}`, brl(c.valor), `fechar();abrirEvento('${c.evento_id}')`]],
     ['Atas de reunião', IC2.ata, DB.atas.filter(a=>tem(a.titulo,a.participantes,a.texto,a.mapa)),
       a=>{ const t=a.texto||'', i=norm(t).indexOf(q); return [a.titulo, `${dBR(a.data)}${i>=0?' · …'+t.slice(Math.max(0,i-30), i+50).replace(/\s+/g,' ')+'…':''}`, '', `fechar();abrirAta('${a.id}')`]; }],
+    ['Banco de talentos', IC2.ata, DB.candidatos.filter(c=>tem(c.nome,c.email,c.telefone,c.instituicao,c.vaga,c.obs)),
+      c=>[c.nome, `${c.vaga||'candidatura'} · ${c.instituicao||''} · ${statusCand(c).nome}`, '', `fechar();irPara('talentos');setTimeout(()=>openCand('${c.id}'),60)`]],
     ['Datas importantes', IC2.flag, DB.marcos.filter(m=>tem(m.titulo,m.obs,tipoMarcoTxt(m.tipo))),
       m=>[m.titulo, `${dBR(m.data)} · ${tipoMarcoTxt(m.tipo)}`, '', `openMarco('${m.id}')`]],
     ['Recorrências', IC.rep, DB.recorrencias.filter(r=>tem(r.descricao,r.fornecedor,r.destino,r.obs) || bateValor(r.valor)),

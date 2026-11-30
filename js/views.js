@@ -60,6 +60,9 @@ const ABAS = [
     {id:'forn', nome:'Fornecedores', icon:'M3 7h18v13H3zM3 7l2-4h14l2 4M9 12h6'},
     {id:'atas', nome:'Atas de reunião', icon:'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5'},
     {id:'arq', nome:'Arquivos', icon:'M4 6a2 2 0 012-2h4l2 3h6a2 2 0 012 2v9a2 2 0 01-2 2H6a2 2 0 01-2-2z'}
+  ]},
+  {g:'Pessoas', itens:[
+    {id:'talentos', nome:'Banco de talentos', icon:'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8'}
   ]}
 ];
 function renderNav(){
@@ -68,6 +71,7 @@ function renderNav(){
   const badge = id => {
     if(id==='lembretes' && L.total) return `<span class="badge ${L.urgentes||L.comp.length?'alerta':''}">${L.total}</span>`;
     if(id==='lanc') return `<span class="badge">${doMes().length}</span>`;
+    if(id==='talentos'){ const n = DB.candidatos.filter(c=>(c.status||'novo')==='novo').length; return n?`<span class="badge alerta">${n}</span>`:''; }
     if(id==='reemb' && reemb) return `<span class="badge alerta">${reemb}</span>`;
     if(id==='eventos'){ const n = DB.eventos.filter(e=>e.data && e.data>=hojeISO()).length; return n?`<span class="badge">${n}</span>`:''; }
     return '';
@@ -89,7 +93,7 @@ const VIEWS = {
   geral:()=>renderGeral(), lembretes:()=>renderLembretes(), cal:()=>renderCalendario(), lanc:()=>renderLanc(),
   rel:()=>renderRelatorio(), fixos:()=>renderFixos(), var:()=>renderVariaveis(), rec:()=>renderRec(),
   cat:()=>renderCategorias(), metas:()=>renderMetas(), prev:()=>renderPrev(), reemb:()=>renderReembolsos(),
-  forn:()=>renderForn(), arq:()=>renderArq(), eventos:()=>renderEventos(), atas:()=>renderAtas(), sim:()=>renderSim()
+  forn:()=>renderForn(), arq:()=>renderArq(), eventos:()=>renderEventos(), atas:()=>renderAtas(), sim:()=>renderSim(), talentos:()=>renderTalentos()
 };
 // redesenha só a tela aberta (antes redesenhava as 18 telas a cada clique)
 function render(){
