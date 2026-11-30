@@ -12,7 +12,7 @@ const ETAPAS = [
 const statusCand = c => ETAPAS.find(e=>e.id===(c.status||'novo')) || ETAPAS[0];
 let talEtapa = 'todas', talDias = [], talTurnos = [];
 const DIA3 = d => d.slice(0,3).toLowerCase();
-const linkForm = () => location.origin + '/candidatura.html';
+const linkForm = () => location.origin + '/candidatura';
 const soDigitos = s => String(s||'').replace(/\D/g,'');
 const waLink = t => { let n = soDigitos(t); if(n.length>=10 && !n.startsWith('55')) n = '55'+n; return n ? `https://wa.me/${n}` : ''; };
 const estrelas = (n, fn) => `<span class="estrelas">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=(+n||0)?'on':''}" ${fn?`onclick="${fn}(${i})"`:'tabindex="-1"'} aria-label="${i} estrela${i>1?'s':''}"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.3 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></svg></button>`).join('')}</span>`;
