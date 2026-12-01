@@ -599,3 +599,14 @@ input[type=checkbox]{width:auto}
 a.btn{text-decoration:none}
 .talcard .acts{flex-wrap:nowrap}
 .talcard .meta b{color:var(--tx-2)}
+
+/* login */
+body.travado .shell{display:none}
+#loginTela{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:999}
+.login-card{width:100%;max-width:380px;padding:34px 28px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.login-card .logo{margin:0 auto}
+.login-card h1{font-size:22px;font-weight:800;margin:0}
+.login-card p{color:var(--tx-2);margin:0 0 6px;font-size:13.5px}
+.login-card .f{text-align:left}
+.login-card .btn{justify-content:center;width:100%;margin-top:4px}
+.lg-erro{color:#B5563A;font-size:13px;font-weight:600;min-height:0}

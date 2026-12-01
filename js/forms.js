@@ -564,7 +564,37 @@ function alternarTema(){ aplicarTema(document.documentElement.getAttribute('data
   const h = (location.hash||'').slice(1); if(VIEWS[h]) aba = h;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id==='v-'+aba));
   renderNav();
+  if(!(await tokenValido())){ mostrarLogin(); return; }
   await carregar();
   presetRel('mes');
   render();
 })();
+
+/* ---------- tela de login ---------- */
+function mostrarLogin(){
+  if(document.getElementById('loginTela')) return;
+  document.body.classList.add('travado');
+  const d = document.createElement('div'); d.id='loginTela';
+  d.innerHTML = `<form class="login-card glass" onsubmit="event.preventDefault();fazerLogin()">
+      <div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="12" cy="13" r="2.6"/></svg></div>
+      <h1>Gestão da clínica</h1>
+      <p>Área restrita. Entre com seu e-mail e senha.</p>
+      <div class="f full"><label>E-mail</label><input id="lg-email" type="email" autocomplete="username" required></div>
+      <div class="f full"><label>Senha</label><input id="lg-senha" type="password" autocomplete="current-password" required></div>
+      <div id="lg-erro" class="lg-erro"></div>
+      <button class="btn" id="lg-btn" type="submit">Entrar</button>
+    </form>`;
+  document.body.appendChild(d);
+  setTimeout(()=>{ const e=document.getElementById('lg-email'); if(e) e.focus(); },50);
+}
+async function fazerLogin(){
+  const b = document.getElementById('lg-btn'), er = document.getElementById('lg-erro');
+  b.disabled = true; b.textContent = 'Entrando...'; er.textContent = '';
+  try{
+    await entrarSenha(document.getElementById('lg-email').value.trim(), document.getElementById('lg-senha').value);
+    location.reload();
+  }catch(e){
+    er.textContent = /invalid/i.test(e.message) ? 'E-mail ou senha incorretos.' : e.message;
+    b.disabled = false; b.textContent = 'Entrar';
+  }
+}

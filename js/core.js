@@ -251,12 +251,41 @@ function lembretes(){
 }
 
 /* ---------- persistência ---------- */
+/* ---------- login (Supabase Auth) ---------- */
+const SESS_KEY = 'sensi-sessao';
+let SESSAO = null;
+try{ SESSAO = JSON.parse(localStorage.getItem(SESS_KEY)||'null'); }catch(e){}
+function guardarSessao(j){
+  SESSAO = j ? {access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Date.now() + ((j.expires_in||3600)-60)*1000, email:(j.user&&j.user.email)||(SESSAO&&SESSAO.email)||''} : null;
+  try{ SESSAO ? localStorage.setItem(SESS_KEY, JSON.stringify(SESSAO)) : localStorage.removeItem(SESS_KEY); }catch(e){}
+}
+async function authToken(corpo, tipo){
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${tipo}`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(corpo)});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error_description || j.msg || 'Não foi possível entrar.');
+  guardarSessao(j); return j;
+}
+const entrarSenha = (email, senha) => authToken({email, password:senha}, 'password');
+async function tokenValido(){
+  if(!SESSAO) return null;
+  if(Date.now() < SESSAO.expires_at) return SESSAO.access_token;
+  try{ await authToken({refresh_token:SESSAO.refresh_token}, 'refresh_token'); return SESSAO.access_token; }
+  catch(e){ guardarSessao(null); return null; }
+}
+async function sair(){
+  try{ if(SESSAO) await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SESSAO.access_token}}); }catch(e){}
+  guardarSessao(null); location.reload();
+}
+
 async function api(tabela, metodo, corpo, filtro){
+  const tk = await tokenValido();
+  if(!tk){ mostrarLogin(); throw new Error('Sessão expirada. Entre de novo.'); }
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${tabela}${filtro||''}`,{
     method:metodo,
-    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+tk,'Content-Type':'application/json','Prefer':'return=minimal'},
     body: corpo ? JSON.stringify(corpo) : undefined
   });
+  if(r.status===401){ guardarSessao(null); mostrarLogin(); throw new Error('Sessão expirada. Entre de novo.'); }
   if(!r.ok) throw new Error(await r.text());
   if(metodo!=='GET') return null;
   return r.json();

@@ -56,7 +56,7 @@ function renderTalentos(){
 
   const host = document.getElementById('talCards');
   if(!C.length){
-    host.innerHTML = `<div class="panel glass" style="grid-column:1/-1">${vazio('Nenhuma candidatura ainda', `Mande o link do formulário para as candidatas. Cada resposta aparece aqui na hora.<div style="margin-top:14px"><button class="btn" onclick="abrirLinkForm()">Pegar o link</button></div>`)}</div>`;
+    host.innerHTML = `<div class="panel glass" style="grid-column:1/-1">${vazio('Nenhuma candidatura ainda', `O formulário público foi desativado.`)}</div>`;
     return;
   }
   if(!lista.length){ host.innerHTML = `<div class="panel glass" style="grid-column:1/-1">${vazio('Ninguém com esse filtro','Tente tirar algum dia, turno ou etapa.')}</div>`; return; }
