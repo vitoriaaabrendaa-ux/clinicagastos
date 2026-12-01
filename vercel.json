@@ -1,3 +1,8 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "controledeclinica.vercel.app" }], "destination": "/marca" },
+    { "source": "/", "has": [{ "type": "host", "value": "clinicagastos.vercel.app" }], "destination": "/marca" },
+    { "source": "/", "has": [{ "type": "host", "value": "clinicagastos-6q1w.vercel.app" }], "destination": "/marca" }
+  ]
 }
