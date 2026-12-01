@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2B1A12">
+<title>Controle de Gastos · Clínica</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23D27A4F'/%3E%3Cstop offset='1' stop-color='%238E3B26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Crect x='15' y='22' width='34' height='22' rx='5' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='33' r='5' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="bgmesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="12" cy="13" r="2.6"/></svg></div>
+      <div><div class="mark">Gestão da clínica</div><div class="sub">custos, eventos e metas</div></div>
+    </div>
+    <button class="busca-btn" onclick="alternarMenu(false);abrirBusca()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Buscar em tudo<kbd>Ctrl K</kbd></button>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button class="tema" onclick="alternarTema()" aria-label="Alternar tema"><span id="temaIco" style="display:grid"></span><span id="temaTxt">Modo escuro</span></button>
+      <button class="tema" onclick="sair()" aria-label="Sair"><span style="display:grid"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 17l5-5-5-5M20 12H9M12 21H5a2 2 0 01-2-2V5a2 2 0 012-2h7"/></svg></span><span>Sair</span></button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topmob">
+      <div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="12" cy="13" r="2.6"/></svg></div>
+      <b>Gestão da clínica</b><span class="spacer"></span>
+      <button class="iconbtn" onclick="abrirBusca()" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+      <button class="iconbtn" onclick="alternarTema()" aria-label="Alternar tema"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+    </div>
+    <div id="setup" class="setup" style="display:none"></div>
+
+    <!-- VISÃO GERAL -->
+    <section class="view" id="v-geral">
+      <div class="head">
+        <div><div class="eyebrow">Painel</div><h1>Visão geral</h1><p class="desc">O que vence, o que já saiu e para onde está indo o dinheiro da clínica.</p></div>
+        <div class="spacer"></div>
+        <button class="btn so-desk" onclick="openGasto()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo gasto</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-6px 0 18px">
+        <div class="seg glass" id="gPerSeg"><button data-p="mes" class="on" onclick="setGPer('mes')">Mês</button><button data-p="7" onclick="setGPer('7')">7 dias</button><button data-p="14" onclick="setGPer('14')">14 dias</button><button data-p="tudo" onclick="setGPer('tudo')">Total</button><button data-p="custom" onclick="setGPer('custom')">De… até…</button></div>
+        <div class="monthpick glass" id="gMonth"><button onclick="shiftMonth(-1)" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="lbl mesLbl"></span><button onclick="shiftMonth(1)" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
+        <div class="range" id="gRange" style="display:none"><input type="date" id="gDe" onchange="renderGeral()"><span class="ate">até</span><input type="date" id="gAte" onchange="renderGeral()"></div>
+      </div>
+      <div id="bannerLemb"></div>
+      <div class="semana glass" id="semana"></div>
+      <div class="kpis" id="kpis"><div class="carregando"><i></i>Carregando dados…</div></div>
+      <div class="grid-3-2 row">
+        <div class="panel glass"><header><h2>Evolução dos gastos</h2><span class="hint">últimos meses e o que vem</span></header><div class="pbody" id="gEvol"></div></div>
+        <div class="panel glass"><header><h2>Por categoria</h2><span class="hint gPerLbl"></span></header><div class="pbody" id="gCat"></div></div>
+      </div>
+      <div class="grid2 row">
+        <div class="panel glass"><header><h2>Próximos pagamentos</h2><span class="hint">vencidos e próximos 30 dias</span></header><div class="pbody" id="proximos"></div></div>
+        <div class="panel glass"><header><h2>Dias de desembolso dos fixos</h2><span class="hint mesLbl"></span></header><div class="pbody" id="gDias"></div></div>
+      </div>
+      <div class="panel glass"><header><h2>Últimos lançamentos</h2><span class="hint">todos os meses</span></header><div id="ultimos"></div></div>
+    </section>
+
+    <!-- LEMBRETES -->
+    <section class="view" id="v-lembretes">
+      <div class="head">
+        <div><div class="eyebrow">Acompanhar</div><h1>Lembretes</h1><p class="desc">Comprovantes que faltam subir, pagamentos chegando, reembolsos e documentos para renovar.</p></div>
+        <div class="spacer"></div>
+        <button class="btn so-desk" onclick="openGasto()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo gasto</button>
+      </div>
+      <div class="kpis" id="kpiLemb"></div>
+      <div id="listaLemb"></div>
+    </section>
+
+    <!-- CALENDÁRIO -->
+    <section class="view" id="v-cal">
+      <div class="head">
+        <div><div class="eyebrow">Acompanhar</div><h1>Calendário</h1><p class="desc">Pagamentos, datas importantes, eventos e reuniões. Clique em um dia para cadastrar algo nele; use os filtros para ver só o que importa.</p></div>
+        <div class="spacer"></div>
+        <div class="seg glass" id="calModoSeg"><button class="on" onclick="setCalModo('mes')">Mês</button><button onclick="setCalModo('periodo')">Período</button></div>
+        <div class="monthpick glass" id="calMonthpick"><button onclick="shiftMonth(-1)" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="lbl mesLbl"></span><button onclick="shiftMonth(1)" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
+        <div class="range" id="calRange" style="display:none"><input type="date" id="calDe" onchange="renderCalendario()"><span class="ate">até</span><input type="date" id="calAte" onchange="renderCalendario()"></div>
+      </div>
+      <div class="kpis" id="kpiCal"></div>
+      <div class="chips" id="calFiltros"></div>
+      <div class="cal glass" id="calendario"></div>
+      <div class="panel glass" id="calMarcos"></div>
+    </section>
+
+    <!-- LANÇAMENTOS -->
+    <section class="view" id="v-lanc">
+      <div class="head">
+        <div><div class="eyebrow">Acompanhar</div><h1>Lançamentos</h1><p class="desc">Todo gasto do mês, com situação, comprovantes e observações.</p></div>
+        <div class="spacer"></div>
+        <div class="buscainp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="lancBusca" type="search" placeholder="Buscar em todos os meses" oninput="renderLanc()"></div>
+        <div class="monthpick glass"><button onclick="shiftMonth(-1)" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="lbl mesLbl"></span><button onclick="shiftMonth(1)" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
+        <button class="btn so-desk" onclick="openGasto()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo gasto</button>
+      </div>
+      <div class="dica" id="lancInfo" style="margin:-8px 0 12px"></div>
+      <div class="kpis" id="kpiLanc"></div>
+      <div class="panel glass" id="tbLanc"></div>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section class="view" id="v-rel">
+      <div class="head">
+        <div><div class="eyebrow">Acompanhar</div><h1>Relatórios</h1><p class="desc">Escolha um período e veja tudo o que saiu nele. Dá para imprimir, salvar em PDF ou exportar planilha.</p></div>
+        <div class="spacer"></div>
+        <button class="btn ghost" onclick="exportarCSV()"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Planilha</button>
+        <button class="btn" onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6z"/></svg>Imprimir / PDF</button>
+      </div>
+      <div class="relcapa" id="relCapa"></div>
+      <div class="panel glass" style="padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div class="range"><input type="date" id="relDe" onchange="renderRelatorio()"><span class="ate">até</span><input type="date" id="relAte" onchange="renderRelatorio()"></div>
+        <div class="spacer"></div>
+        <div class="seg" id="relSeg"><button data-p="mes" onclick="presetRel('mes')">Este mês</button><button data-p="30" onclick="presetRel('30')">30 dias</button><button data-p="tri" onclick="presetRel('tri')">Trimestre</button><button data-p="ano" onclick="presetRel('ano')">Ano</button><button data-p="tudo" onclick="presetRel('tudo')">Tudo</button></div>
+      </div>
+      <div class="kpis" id="kpiRel"></div>
+      <div class="panel glass row"><header><h2>Mês a mês</h2></header><div class="pbody" id="relEvol"></div></div>
+      <div class="grid2 row">
+        <div class="panel glass"><header><h2>Por categoria</h2></header><div class="pbody" id="relCat"></div></div>
+        <div class="panel glass"><header><h2>Fixo × variável</h2></header><div class="pbody" id="relTipo"></div></div>
+      </div>
+      <div class="panel glass"><header><h2>Lançamentos do período</h2><span class="hint" id="relHint"></span></header><div id="relTb"></div></div>
+    </section>
+
+    <!-- CUSTOS FIXOS -->
+    <section class="view" id="v-fixos">
+      <div class="head">
+        <div><div class="eyebrow">Custos</div><h1>Custos fixos</h1><p class="desc">Cada contrato com quantos pagamentos já foram e quantos faltam, a previsão dos próximos meses e os dias em que o dinheiro sai.</p></div>
+        <div class="spacer"></div>
+        <div class="monthpick glass"><button onclick="shiftMonth(-1)" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="lbl mesLbl"></span><button onclick="shiftMonth(1)" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
+        <button class="btn" onclick="openGasto(null,'fixo')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo custo fixo</button>
+      </div>
+      <div class="kpis" id="kpiFixos"></div>
+      <div class="grid2 row">
+        <div class="panel glass"><header><h2>Previsão dos próximos 6 meses</h2><span class="hint">pago, em aberto e o que ainda vai vir</span></header><div class="pbody" id="gFixPrev"></div></div>
+        <div class="panel glass"><header><h2>Dias de desembolso</h2><span class="hint mesLbl"></span></header><div class="pbody" id="gFixDias"></div></div>
+      </div>
+      <div class="head" style="margin:6px 0 12px"><div><h2 style="font-size:18px">Contratos</h2></div></div>
+      <div class="cards" id="fixCards"></div>
+      <div class="panel glass"><header><h2>Custos fixos do mês</h2><span class="hint mesLbl"></span></header><div id="tbFixos"></div></div>
+    </section>
+
+    <!-- CUSTOS VARIÁVEIS -->
+    <section class="view" id="v-var">
+      <div class="head">
+        <div><div class="eyebrow">Custos</div><h1>Custos variáveis</h1><p class="desc">O que muda de mês para mês: obra, material, compras pontuais.</p></div>
+        <div class="spacer"></div>
+        <div class="monthpick glass"><button onclick="shiftMonth(-1)" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="lbl mesLbl"></span><button onclick="shiftMonth(1)" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
+        <button class="btn" onclick="openGasto(null,'variavel')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo custo variável</button>
+      </div>
+      <div class="kpis" id="kpiVar"></div>
+      <div class="grid2 row">
+        <div class="panel glass"><header><h2>Por categoria</h2><span class="hint mesLbl"></span></header><div class="pbody" id="gVarCat"></div></div>
+        <div class="panel glass"><header><h2>Últimos 6 meses</h2></header><div class="pbody" id="gVarEvol"></div></div>
+      </div>
+      <div class="panel glass" id="tbVar"></div>
+    </section>
+
+    <!-- RECORRÊNCIAS -->
+    <section class="view" id="v-rec">
+      <div class="head">
+        <div><div class="eyebrow">Custos</div><h1>Recorrências</h1><p class="desc">Tudo o que se repete sozinho. Cadastre uma vez e o app mostra cada repetição no calendário e nos lembretes.</p></div>
+        <div class="spacer"></div>
+        <button class="btn ghost" onclick="openImportarRec()"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg>Usar pagamento anterior</button>
+        <button class="btn" onclick="openRec()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nova recorrência</button>
+      </div>
+      <div class="kpis" id="kpiRec"></div>
+      <div class="panel glass"><header><h2>Próximas repetições</h2><span class="hint">próximos 45 dias</span></header><div class="agenda" id="recAgenda"></div></div>
+      <div class="cards" id="recCards"></div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section class="view" id="v-cat">
+      <div class="head">
+        <div><div class="eyebrow">Custos</div><h1>Categorias</h1><p class="desc">Quanto cada frente da clínica consumiu, no mês e no acumulado.</p></div>
+        <div class="spacer"></div>
+        <button class="btn" onclick="openCat()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nova categoria</button>
+      </div>
+      <div class="panel glass row"><header><h2>Acumulado por categoria</h2></header><div class="pbody" id="gCatTot"></div></div>
+      <div class="panel glass" id="tbCat"></div>
+    </section>
+
+    <!-- METAS -->
+    <section class="view" id="v-metas">
+      <div class="head">
+        <div><div class="eyebrow">Planejar</div><h1>Metas de faturamento</h1><p class="desc">Cada produto com meta e ticket. O velocímetro mostra o quão perto vocês estão.</p></div>
+        <div class="spacer"></div>
+        <button class="btn" onclick="openMeta()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo produto</button>
+      </div>
+      <div class="metahero">
+        <div class="panel glass"><header><h2>Meta geral</h2><span class="hint">todos os produtos</span></header><div class="pbody" id="metaGeral"></div></div>
+        <div class="kpis" id="kpiMetas" style="margin:0;align-content:start"></div>
+      </div>
+      <div class="metagrid" id="metaCards"></div>
+    </section>
+
+    <!-- ORÇAMENTOS FUTUROS -->
+    <section class="view" id="v-prev">
+      <div class="head">
+        <div><div class="eyebrow">Planejar</div><h1>Orçamentos futuros</h1><p class="desc">O que ainda vem pela frente: valor, data prevista, como vai ser pago e os orçamentos anexados.</p></div>
+        <div class="spacer"></div>
+        <div class="monthpick glass"><button onclick="shiftMonth(-1)" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><span class="lbl mesLbl"></span><button onclick="shiftMonth(1)" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
+        <button class="btn" onclick="openPrev()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo orçamento</button>
+      </div>
+      <div class="kpis" id="kpiPrev"></div>
+      <div class="panel glass" id="tbPrev"></div>
+    </section>
+
+    <!-- REEMBOLSOS -->
+    <section class="view" id="v-reemb">
+      <div class="head">
+        <div><div class="eyebrow">Planejar</div><h1>Reembolsos</h1><p class="desc">Quando só uma sócia pagou, a outra devolve a metade. Aqui fica o que falta acertar.</p></div>
+      </div>
+      <div class="kpis" id="kpiReemb"></div>
+      <div class="panel glass" id="tbReemb"></div>
+    </section>
+
+    <!-- FORNECEDORES -->
+    <section class="view" id="v-forn">
+      <div class="head">
+        <div><div class="eyebrow">Registros</div><h1>Fornecedores</h1><p class="desc">Separados por segmento (eventos, sacolas, obra…), com contato e pix à mão.</p></div>
+        <div class="spacer"></div>
+        <div class="buscainp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="fornBusca" type="search" placeholder="Buscar fornecedor" oninput="renderForn()"></div>
+        <button class="btn ghost keep" onclick="openImportForn()"><svg viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></svg>Importar lista</button>
+        <button class="btn keep" onclick="openForn()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo fornecedor</button>
+      </div>
+      <div class="chips" id="fornChips"></div>
+      <div class="panel glass" id="tbForn"></div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="view" id="v-eventos">
+      <div class="head" id="evHead">
+        <div><div class="eyebrow">Planejar</div><h1>Eventos</h1><p class="desc">Crie um evento, defina o orçamento e vá lançando os custos. Cada evento ganha um painel próprio.</p></div>
+        <div class="spacer"></div>
+        <button class="btn keep" onclick="openEvento()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo evento</button>
+      </div>
+      <div id="evConteudo"></div>
+    </section>
+
+    <!-- SIMULADOR -->
+    <section class="view" id="v-sim">
+      <div class="head">
+        <div><div class="eyebrow">Planejar</div><h1>Simulador de locação</h1><p class="desc">2 salas, manhã, tarde e noite de segunda a sexta, e manhã e tarde no sábado. Monte cenários (por turno, por profissional ou percentual), marque os turnos ocupados e veja qual rende mais.</p></div>
+      </div>
+      <div id="simConteudo"></div>
+    </section>
+
+    <!-- ATAS -->
+    <section class="view" id="v-atas">
+      <div class="head">
+        <div><div class="eyebrow">Registros</div><h1>Atas de reunião</h1><p class="desc">Crie a reunião, escolha o dia e escreva aqui mesmo, em texto ou como mapa mental. Salva sozinho enquanto você digita.</p></div>
+        <div class="spacer"></div>
+        <button class="btn keep" onclick="novaAta()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nova reunião</button>
+      </div>
+      <div class="atas">
+        <div class="glass"><div style="padding:12px 12px 0"><div class="buscainp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="ataBusca" type="search" placeholder="Buscar nas atas" oninput="renderAtaLista()" style="min-width:0;width:100%"></div></div><div class="atalista" id="ataLista"></div></div>
+        <div class="glass" id="ataEditor"></div>
+      </div>
+    </section>
+
+    <!-- ARQUIVOS -->
+    <section class="view" id="v-arq">
+      <div class="head">
+        <div><div class="eyebrow">Registros</div><h1>Arquivos importantes</h1><p class="desc">Contrato, alvará, planta, nota fiscal. Com validade, o app avisa antes de vencer.</p></div>
+        <div class="spacer"></div>
+        <div class="buscainp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="arqBusca" type="search" placeholder="Buscar arquivo" oninput="renderArq()"></div>
+        <button class="btn" onclick="openArq()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo arquivo</button>
+      </div>
+      <div class="pastas" id="pastas"></div>
+      <div id="arqListas"></div>
+    </section>
+    <!-- BANCO DE TALENTOS -->
+    <section class="view" id="v-talentos">
+      <div class="head">
+        <div><div class="eyebrow">Pessoas</div><h1>Banco de talentos</h1><p class="desc">Quem se candidatou pelo formulário público cai aqui. Leia as respostas, dê nota, mude a etapa e anote suas impressões.</p></div>
+        <div class="spacer"></div>
+        <div class="buscainp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="talBusca" type="search" placeholder="Buscar candidata" oninput="renderTalentos()"></div>
+        <button class="btn ghost keep" onclick="abrirLinkForm()"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>Link do formulário</button>
+      </div>
+      <div class="kpis" id="kpiTal"></div>
+      <div class="chips" id="talEtapas"></div>
+      <div class="chips" id="talFiltros"></div>
+      <div class="cards talcards" id="talCards"></div>
+    </section>
+  </main>
+</div>
+
+<div class="navfundo" onclick="alternarMenu(false)"></div>
+<nav class="bottomnav" id="bottomnav" aria-label="Navegação rápida"></nav>
+<div class="backdrop" id="bd"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/core.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/views.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/simulador.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/perguntas.js"></script>
+<script src="js/talentos.js"></script>
+<script src="js/forms.js"></script>
+</body>
+</html>
