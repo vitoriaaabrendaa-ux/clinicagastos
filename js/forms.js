@@ -578,8 +578,8 @@ function mostrarLogin(){
   d.innerHTML = `<form class="login-card glass" onsubmit="event.preventDefault();fazerLogin()">
       <div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="12" cy="13" r="2.6"/></svg></div>
       <h1>Gestão da clínica</h1>
-      <p>Área restrita. Entre com seu e-mail e senha.</p>
-      <div class="f full"><label>E-mail</label><input id="lg-email" type="email" autocomplete="username" required></div>
+      <p>Área restrita. Entre com usuário e senha.</p>
+      <div class="f full"><label>Usuário</label><input id="lg-email" type="text" autocapitalize="none" autocorrect="off" autocomplete="username" required></div>
       <div class="f full"><label>Senha</label><input id="lg-senha" type="password" autocomplete="current-password" required></div>
       <div id="lg-erro" class="lg-erro"></div>
       <button class="btn" id="lg-btn" type="submit">Entrar</button>
@@ -591,10 +591,12 @@ async function fazerLogin(){
   const b = document.getElementById('lg-btn'), er = document.getElementById('lg-erro');
   b.disabled = true; b.textContent = 'Entrando...'; er.textContent = '';
   try{
-    await entrarSenha(document.getElementById('lg-email').value.trim(), document.getElementById('lg-senha').value);
+    const u = document.getElementById('lg-email').value.trim().toLowerCase();
+    const USUARIOS = {'sensi124':'vitoriaaabrendaa@gmail.com'};
+    await entrarSenha(USUARIOS[u] || u, document.getElementById('lg-senha').value);
     location.reload();
   }catch(e){
-    er.textContent = /invalid/i.test(e.message) ? 'E-mail ou senha incorretos.' : e.message;
+    er.textContent = /invalid/i.test(e.message) ? 'Usuário ou senha incorretos.' : e.message;
     b.disabled = false; b.textContent = 'Entrar';
   }
 }
