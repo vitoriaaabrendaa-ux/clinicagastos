@@ -279,6 +279,7 @@
       <div class="head">
         <div><div class="eyebrow">Pessoas</div><h1>Banco de talentos</h1><p class="desc">Quem se candidatou pelo formulário público cai aqui. Leia as respostas, dê nota, mude a etapa e anote suas impressões.</p></div>
         <div class="spacer"></div>
+        <div class="seg glass" id="talModoSeg"><button data-m="cards" class="on" onclick="setTalModo('cards')">Cards</button><button data-m="kanban" onclick="setTalModo('kanban')">Kanban</button></div>
         <div class="buscainp"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="talBusca" type="search" placeholder="Buscar candidata" oninput="renderTalentos()"></div>
         <button class="btn ghost keep" onclick="abrirLinkForm()"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>Link do formulário</button>
       </div>
@@ -286,6 +287,7 @@
       <div class="chips" id="talEtapas"></div>
       <div class="chips" id="talFiltros"></div>
       <div class="cards talcards" id="talCards"></div>
+      <div class="talkanban" id="talKanban"></div>
     </section>
   </main>
 </div>
