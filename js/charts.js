@@ -84,7 +84,7 @@ function svgGauge(pc, {rotulo='', sub='', tamanho=260}={}){
     <svg viewBox="0 0 300 200" role="img" aria-label="${pc.toFixed(0)}% da meta">
             ${zonas}
       <path d="${arco(0,100)}" stroke="var(--sf2,var(--linha-2))" stroke-width="${esp}" fill="none" stroke-linecap="round"/>
-      ${pcv>0.5?`<path d="${arco(0,pcv)}" stroke="var(--tx)" stroke-width="${esp}" fill="none" stroke-linecap="round"/>`:''}
+      ${pcv>0.5?`<path d="${arco(0,pcv)}" stroke="var(--pri)" stroke-width="${esp}" fill="none" stroke-linecap="round"/>`:''}
       ${ticks}
       <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(2)}" y2="${ny.toFixed(2)}" stroke="var(--tx)" stroke-width="5" stroke-linecap="round" style="transition:all .6s"/>
       <circle cx="${cx}" cy="${cy}" r="11" fill="var(--tx)"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="${cor}"/>
