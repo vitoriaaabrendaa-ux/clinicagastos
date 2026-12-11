@@ -74,25 +74,23 @@ function svgGauge(pc, {rotulo='', sub='', tamanho=260}={}){
   const pt = (p, r=R) => [cx + r*Math.cos(ang(p)), cy - r*Math.sin(ang(p))];
   const arco = (p1, p2, r=R) => { const [x1,y1]=pt(p1,r), [x2,y2]=pt(p2,r); return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
   const g = gid('gg');
-  const zonas = [[0,40,'#B5563A'],[40,75,'#C9922F'],[75,100,'#7E5235']]
-    .map(([a,b,c])=>`<path d="${arco(a+0.6,b-0.6,R+esp/2+9)}" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`).join('');
+  const zonas = '';
   const ticks = [0,25,50,75,100].map(p=>{ const [x1,y1]=pt(p,R-esp/2-6), [x2,y2]=pt(p,R-esp/2-14), [tx,ty]=pt(p,R-esp/2-28);
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tx-3)" stroke-width="2" stroke-linecap="round"/><text x="${tx}" y="${ty+4}" text-anchor="middle" style="font-size:11px;fill:var(--tx-3);font-weight:700">${p}</text>`; }).join('');
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--tx-3)" stroke-width="2" stroke-linecap="round"/><text x="${tx}" y="${ty+4}" text-anchor="middle" style="font-size:11px;fill:var(--tx-3);font-weight:600">${p}</text>`; }).join('');
   const pcv = Math.max(0, Math.min(100, pc));
   const [nx,ny] = pt(pcv, R-esp/2-20);
-  const cor = pc>=75 ? '#7E5235' : pc>=40 ? '#C9922F' : '#B5563A';
+  const cor = pc>=75 ? 'var(--ok)' : pc>=40 ? 'var(--oc)' : 'var(--tx-3)';
   return `<div class="chart gauge" style="max-width:${tamanho}px;margin:0 auto">
     <svg viewBox="0 0 300 200" role="img" aria-label="${pc.toFixed(0)}% da meta">
-      <defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#D27A4F"/><stop offset=".5" stop-color="#C9922F"/><stop offset="1" stop-color="#7E5235"/></linearGradient></defs>
-      ${zonas}
-      <path d="${arco(0,100)}" stroke="var(--linha-2)" stroke-width="${esp}" fill="none" stroke-linecap="round"/>
-      ${pcv>0.5?`<path d="${arco(0,pcv)}" stroke="url(#${g})" stroke-width="${esp}" fill="none" stroke-linecap="round"/>`:''}
+            ${zonas}
+      <path d="${arco(0,100)}" stroke="var(--sf2,var(--linha-2))" stroke-width="${esp}" fill="none" stroke-linecap="round"/>
+      ${pcv>0.5?`<path d="${arco(0,pcv)}" stroke="var(--tx)" stroke-width="${esp}" fill="none" stroke-linecap="round"/>`:''}
       ${ticks}
       <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(2)}" y2="${ny.toFixed(2)}" stroke="var(--tx)" stroke-width="5" stroke-linecap="round" style="transition:all .6s"/>
       <circle cx="${cx}" cy="${cy}" r="11" fill="var(--tx)"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="${cor}"/>
-      <text x="${cx}" y="${cy+44}" text-anchor="middle" style="font-size:26px;font-weight:800;fill:var(--tx)">${pc.toFixed(0)}%</text>
+      <text x="${cx}" y="${cy+44}" text-anchor="middle" style="font-size:26px;font-weight:700;fill:var(--tx)">${pc.toFixed(0)}%</text>
     </svg>
-    ${rotulo?`<div style="text-align:center;font-weight:800;font-size:14px;margin-top:2px">${rotulo}</div>`:''}
+    ${rotulo?`<div style="text-align:center;font-weight:700;font-size:14px;margin-top:2px">${rotulo}</div>`:''}
     ${sub?`<div style="text-align:center;font-size:12px;color:var(--tx-3);margin-top:2px">${sub}</div>`:''}
   </div>`;
 }
