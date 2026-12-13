@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#240A04">
+<title>Sēnsium Clinic · Links</title>
+<meta name="description" content="Sēnsium Clinic · Rio Mar Trade Center, Sala 504, Fortaleza. Agende sua consulta, conheça nossos produtos e venha fazer parte.">
+<meta property="og:title" content="Sēnsium Clinic">
+<meta property="og:description" content="Agendamentos, produtos e oportunidades para profissionais.">
+<meta property="og:image" content="/img/links/agendamentos.jpg">
+<link rel="icon" type="image/svg+xml" href="/img/sensium-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#240A04; --fundo-2:#3A1408; --creme:#F3EADF; --creme-2:#D9C5AE; --creme-3:#A88E74;
+  --cobre:#E38A62; --ocre:#D9A55A; --linha:rgba(243,234,223,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--fundo)}
+body{min-height:100vh;color:var(--creme);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 70% at 50% 0%, #4A1C0C 0%, var(--fundo-2) 38%, var(--fundo) 78%) fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:480px;margin:0 auto;padding:44px 20px calc(40px + env(safe-area-inset-bottom))}
+
+.topo{text-align:center}
+.logo{width:178px;height:auto;display:block;margin:0 auto}
+.frase{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19px;color:var(--creme-2);margin-top:18px;letter-spacing:.01em}
+
+.local{display:flex;align-items:center;gap:14px;margin:26px 0 22px;padding:14px 16px;border-radius:22px;border:1px dashed var(--linha);background:rgba(243,234,223,.04);transition:background .2s,border-color .2s}
+.local:hover{background:rgba(243,234,223,.08);border-color:rgba(243,234,223,.3)}
+.local .pin{width:42px;height:42px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(140deg,var(--cobre),#9A4A2C)}
+.local .pin svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.local b{display:block;font-size:14px;font-weight:700}
+.local span{display:block;font-size:12.5px;color:var(--creme-3);margin-top:1px}
+.local .ir{margin-left:auto;font-size:12px;font-weight:700;color:var(--ocre);white-space:nowrap}
+
+.botoes{display:grid;gap:14px}
+.bt{position:relative;display:block;border-radius:26px;overflow:hidden;aspect-ratio:16/9.2;background:var(--fundo-2);
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.9);transform:translateZ(0);transition:transform .25s cubic-bezier(.3,.7,.2,1),box-shadow .25s}
+.bt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.bt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,10,4,0) 30%,rgba(36,10,4,.55) 62%,rgba(36,10,4,.92) 100%)}
+.bt .txt{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:flex;align-items:flex-end;gap:12px}
+.bt h2{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.bt p{font-size:12.5px;color:var(--creme-2);margin-top:3px;line-height:1.4}
+.bt .seta{margin-left:auto;flex-shrink:0;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:rgba(243,234,223,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,234,223,.22);transition:background .25s}
+.bt .seta svg{width:17px;height:17px;stroke:var(--creme);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bt:hover{transform:translateY(-3px)}
+.bt:hover img{transform:scale(1.04)}
+.bt:hover .seta{background:var(--cobre);border-color:transparent}
+.bt:active{transform:scale(.985)}
+.bt.principal{aspect-ratio:16/10.5}
+.bt.principal h2{font-size:23px}
+
+.insta{display:flex;justify-content:center;margin-top:28px}
+.insta a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--creme-2);padding:10px 16px;border-radius:99px;border:1px dashed var(--linha)}
+.insta a:hover{color:var(--creme);border-color:rgba(243,234,223,.3)}
+.insta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.rodape{text-align:center;font-size:11px;color:var(--creme-3);margin-top:22px;letter-spacing:.04em}
+
+.entra{opacity:0;transform:translateY(14px);animation:entra .7s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes entra{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.entra{animation:none;opacity:1;transform:none}.bt,.bt img{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topo entra">
+    <img class="logo" src="/img/sensium-logo.svg" alt="Sēnsium Clinic">
+    <p class="frase">Saúde da mulher, com cuidado em cada detalhe.</p>
+  </header>
+
+  <a class="local entra" style="animation-delay:.08s" href="https://www.google.com/maps/search/?api=1&query=Rio+Mar+Trade+Center+Fortaleza" target="_blank" rel="noopener">
+    <span class="pin"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+    <span><b>Rio Mar Trade Center · Sala 504</b><span>Fortaleza, CE</span></span>
+    <span class="ir">Ver no mapa</span>
+  </a>
+
+  <nav class="botoes">
+    <a class="bt principal entra" style="animation-delay:.14s" id="bt-agenda" href="https://ig.me/m/sensiumclinic" target="_blank" rel="noopener">
+      <img src="/img/links/agendamentos.jpg" alt="" loading="eager">
+      <span class="txt"><span><h2>Agendamentos</h2><p>Marque sua consulta com a nossa equipe</p></span><span class="seta"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+    </a>
+    <a class="bt entra" style="animation-delay:.2s" href="https://formulacoes.vercel.app/" target="_blank" rel="noopener">
+      <img src="/img/links/produtos.jpg" alt="" loading="lazy">
+      <span class="txt"><span><h2>Produtos</h2><p>Formulações e Lâminas interativas para prescritores</p></span><span class="seta"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+    </a>
+    <a class="bt entra" style="animation-delay:.26s" href="/candidatura">
+      <img src="/img/links/trabalhe.jpg" alt="" loading="lazy">
+      <span class="txt"><span><h2>Trabalhe com a gente</h2><p>Processo seletivo de estágio em Nutrição</p></span><span class="seta"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+    </a>
+    <a class="bt entra" style="animation-delay:.32s" href="/profissionais">
+      <img src="/img/links/atenda.jpg" alt="" loading="lazy">
+      <span class="txt"><span><h2>Atenda aqui</h2><p>Para profissionais de saúde que querem atender na Sēnsium</p></span><span class="seta"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+    </a>
+  </nav>
+
+  <div class="insta entra" style="animation-delay:.4s"><a href="https://instagram.com/sensiumclinic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@sensiumclinic</a></div>
+  <p class="rodape">Sēnsium Clinic · Fortaleza</p>
+</main>
+</body>
+</html>
