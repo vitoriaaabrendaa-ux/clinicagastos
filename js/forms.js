@@ -542,7 +542,7 @@ async function salvarArq(id){
 
 /* ---------- comuns ---------- */
 async function excluir(tabela, id){
-  const nomes = {marcos:'esta data',evento_custos:'este custo do evento',gastos:'este gasto',categorias:'esta categoria',previsoes:'este orçamento',fornecedores:'este fornecedor',arquivos:'este arquivo',recorrencias:'esta recorrência (os gastos já lançados ficam)',metas:'este produto',candidatos:'esta candidatura'};
+  const nomes = {marcos:'esta data',evento_custos:'este custo do evento',gastos:'este gasto',categorias:'esta categoria',previsoes:'este orçamento',fornecedores:'este fornecedor',arquivos:'este arquivo',recorrencias:'esta recorrência (os gastos já lançados ficam)',metas:'este produto',candidatos:'esta candidatura',profissionais:'este profissional'};
   if(!confirm(`Excluir ${nomes[tabela]||'este item'}? Não dá para desfazer.`)) return;
   if(await remover(tabela, id)){ fechar(); render(); aviso('Excluído.'); } else render();
 }
