@@ -1,6 +1,27 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/", "has": [{ "type": "host", "value": "sensiumclinic.vercel.app" }], "destination": "/links", "permanent": false }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "sensiumclinic.vercel.app"
+        }
+      ],
+      "destination": "/links",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "gestao-sensium-socias.vercel.app"
+        }
+      ],
+      "destination": "/portal",
+      "permanent": false
+    }
   ]
 }

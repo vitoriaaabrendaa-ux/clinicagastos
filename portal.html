@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2A0A04">
+<title>Sēnsium · Área das sócias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F1EC; --card:#FFFFFF; --ink:#2A160F; --mute:#7A6558; --line:#E6DCD2;
+    --pri:#B5563A; --pri-soft:#F6E5DE; --ouro:#C9922F; --ouro-soft:#F7EBD3; --escuro:#2A0A04;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#170805; --card:#22110B; --ink:#F4ECE6; --mute:#B8A396; --line:#3A2219;
+      --pri:#D9785A; --pri-soft:#3A1A10; --ouro:#E0AE52; --ouro-soft:#33240F; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .topo{background:var(--escuro);color:#F4ECE6}
+  .topo .in{max-width:1080px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:14px}
+  .marca{font-weight:700;letter-spacing:.02em;font-size:18px}
+  .marca small{display:block;font-weight:500;font-size:12px;opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+  .busca{margin-left:auto;position:relative}
+  .busca input{width:260px;max-width:52vw;background:#ffffff14;border:1px solid #ffffff26;color:#fff;border-radius:10px;padding:9px 12px 9px 34px;font:inherit;font-size:14px;outline:none}
+  .busca input::placeholder{color:#ffffffa0}
+  .busca input:focus{border-color:#E0AE52}
+  .busca svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:#ffffffb0;fill:none;stroke-width:2}
+  main{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+  h1{font-size:28px;margin:0 0 4px;font-weight:700}
+  .sub{color:var(--mute);margin:0 0 28px}
+  .sistemas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;align-items:start}
+  .sis{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+  .sis-h{display:flex;align-items:center;gap:14px}
+  .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .crm .ic{background:var(--pri-soft);color:var(--pri)}
+  .ges .ic{background:var(--ouro-soft);color:var(--ouro)}
+  .sis h2{margin:0;font-size:19px}
+  .sis p{margin:2px 0 0;color:var(--mute);font-size:14px}
+  .abrir{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px;font-weight:600;color:#fff;transition:filter .15s}
+  .crm .abrir{background:var(--pri)} .ges .abrir{background:#A8771F}
+  .abrir:hover{filter:brightness(1.08)}
+  .abrir svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+  .atalhos{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .atalhos h3{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:500;transition:background .15s,border-color .15s}
+  .chip:hover{border-color:var(--pri);background:var(--pri-soft)}
+  .ges .chip:hover{border-color:var(--ouro);background:var(--ouro-soft)}
+  .secao{margin-top:36px}
+  .secao-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .secao-h h2{font-size:18px;margin:0}
+  .btn{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .btn:hover{border-color:var(--pri)}
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .lk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;position:relative;transition:border-color .15s}
+  .lk:hover{border-color:var(--pri)}
+  .lk .dot{width:34px;height:34px;border-radius:10px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;font-weight:700;flex:none}
+  .lk b{display:block;font-size:14px}
+  .lk span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+  .lk .x{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;display:none}
+  .editando .lk .x{display:block}
+  .vazio{color:var(--mute);font-size:14px}
+  dialog{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card);color:var(--ink);width:min(380px,92vw)}
+  dialog::backdrop{background:#0008}
+  dialog h3{margin:0 0 14px}
+  dialog label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  dialog input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+  .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+  .pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+  .oculto{display:none!important}
+  .nada{margin-top:24px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+  <div class="marca">Sēnsium Clinic<small>Área das sócias</small></div>
+  <label class="busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Ir para… (Ctrl K)" autocomplete="off"></label>
+</div></header>
+
+<main>
+  <h1 id="ola">Olá!</h1>
+  <p class="sub">Escolha para onde quer ir. Tudo da clínica num lugar só.</p>
+
+  <div class="sistemas">
+    <section class="sis crm" data-busca="crm pacientes leads vendas funil">
+      <div class="sis-h">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><h2>CRM</h2><p>Leads, pacientes, funil de vendas e pós-consulta</p></div>
+      </div>
+      <a class="abrir" href="https://crm-sensium.vercel.app" target="_blank" rel="noopener">Abrir o CRM
+        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </section>
+
+    <section class="sis ges" data-busca="gestão gestao pagamentos gastos financeiro controle">
+      <div class="sis-h">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <div><h2>Gestão & pagamentos</h2><p>Gastos, contas a pagar, custos fixos e relatórios</p></div>
+      </div>
+      <a class="abrir" href="/app" target="_blank" rel="noopener">Abrir a gestão
+        <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <div class="atalhos">
+        <h3>Ir direto para</h3>
+        <div class="chips" id="chipsGestao"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="secao" id="secLinks">
+    <div class="secao-h">
+      <h2>Outros links</h2>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="btnEditar">Editar</button>
+        <button class="btn pri" id="btnNovo">+ Adicionar link</button>
+      </div>
+    </div>
+    <div class="links" id="links"></div>
+  </section>
+  <p class="nada oculto" id="nada">Nada encontrado.</p>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h3>Novo link</h3>
+    <label for="fNome">Nome</label><input id="fNome" required placeholder="Ex.: Agenda da recepção">
+    <label for="fUrl">Endereço</label><input id="fUrl" required placeholder="https://…">
+    <div class="acoes"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn pri" value="ok">Salvar</button></div>
+  </form>
+</dialog>
+
+<script>
+const GESTAO = '/app#';
+// links antigos tipo gestao-sensium-socias.vercel.app/#fixos continuam abrindo a gestão
+if(location.hash.length > 1) location.replace('/app' + location.hash);
+const ATALHOS = [
+  ['geral','Visão geral'],['lembretes','Lembretes'],['cal','Calendário'],['lanc','Lançamentos'],
+  ['rel','Relatórios'],['fixos','Custos fixos'],['var','Custos variáveis'],['reemb','Reembolsos'],
+  ['prev','Orçamentos futuros'],['forn','Fornecedores'],['atas','Atas de reunião'],['arq','Arquivos']
+];
+document.getElementById('chipsGestao').innerHTML = ATALHOS.map(([id,n]) =>
+  `<a class="chip" data-busca="${n.toLowerCase()}" href="${GESTAO+id}" target="_blank" rel="noopener">${n}</a>`).join('');
+
+const PADRAO = [
+  {nome:'Área de membros', url:'https://sensium-membros.vercel.app'},
+  {nome:'Página de links (pacientes)', url:'https://sensiumclinic.vercel.app'}
+];
+const CHAVE = 'sensium-portal-links';
+let links;
+try { links = JSON.parse(localStorage.getItem(CHAVE)) || PADRAO; } catch(e){ links = PADRAO; }
+const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(links));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host = u => { try { return new URL(u).hostname; } catch(e){ return u; } };
+
+function renderLinks(){
+  const el = document.getElementById('links');
+  el.innerHTML = links.length ? links.map((l,i) =>
+    `<a class="lk" data-busca="${esc(l.nome.toLowerCase())}" href="${esc(l.url)}" target="_blank" rel="noopener">
+       <div class="dot">${esc(l.nome.trim()[0]||'•').toUpperCase()}</div>
+       <div><b>${esc(l.nome)}</b><span>${esc(host(l.url))}</span></div>
+       <button class="x" data-i="${i}" title="Remover">×</button></a>`).join('')
+    : '<p class="vazio">Nenhum link ainda. Use “+ Adicionar link”.</p>';
+}
+renderLinks();
+
+document.getElementById('links').addEventListener('click', e => {
+  const x = e.target.closest('.x'); if(!x) return;
+  e.preventDefault();
+  const l = links[+x.dataset.i];
+  if(confirm(`Remover “${l.nome}”?`)){ links.splice(+x.dataset.i,1); salvar(); renderLinks(); }
+});
+document.getElementById('btnEditar').onclick = e => {
+  const s = document.getElementById('secLinks').classList.toggle('editando');
+  e.target.textContent = s ? 'Pronto' : 'Editar';
+};
+const dlg = document.getElementById('dlg');
+document.getElementById('btnNovo').onclick = () => { document.getElementById('form').reset(); dlg.showModal(); };
+dlg.addEventListener('close', () => {
+  if(dlg.returnValue !== 'ok') return;
+  let url = document.getElementById('fUrl').value.trim();
+  if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  links.push({nome: document.getElementById('fNome').value.trim(), url}); salvar(); renderLinks();
+});
+
+// saudação
+const h = new Date().getHours();
+document.getElementById('ola').textContent = h < 12 ? 'Bom dia!' : h < 18 ? 'Boa tarde!' : 'Boa noite!';
+
+// busca rápida
+const q = document.getElementById('q');
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+q.addEventListener('input', () => {
+  const t = norm(q.value.trim());
+  let algum = false;
+  document.querySelectorAll('.sis').forEach(sis => {
+    const chips = sis.querySelectorAll('.chip');
+    let achouChip = false;
+    chips.forEach(c => { const ok = !t || norm(c.dataset.busca).includes(t); c.classList.toggle('oculto', !ok); achouChip ||= ok; });
+    const ok = !t || norm(sis.dataset.busca).includes(t) || (chips.length && achouChip);
+    if(ok && t && norm(sis.dataset.busca).includes(t)) chips.forEach(c => c.classList.remove('oculto'));
+    sis.classList.toggle('oculto', !ok); algum ||= ok;
+  });
+  document.querySelectorAll('.lk').forEach(l => { const ok = !t || norm(l.dataset.busca).includes(t); l.classList.toggle('oculto', !ok); algum ||= ok; });
+  document.getElementById('nada').classList.toggle('oculto', algum);
+});
+q.addEventListener('keydown', e => {
+  if(e.key === 'Enter'){ const a = document.querySelector('main a:not(.oculto):not(.sis.oculto a)'); if(a) window.open(a.href, '_blank'); }
+  if(e.key === 'Escape'){ q.value=''; q.dispatchEvent(new Event('input')); q.blur(); }
+});
+addEventListener('keydown', e => { if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); q.focus(); } });
+</script>
+</body>
+</html>
