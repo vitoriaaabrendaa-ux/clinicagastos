@@ -75,13 +75,28 @@
   .pri{background:var(--pri);color:#fff;border-color:var(--pri)}
   .oculto{display:none!important}
   .nada{margin-top:24px;color:var(--mute)}
+  .travado main{display:none}
+  .travado .busca,.travado #btnSair{visibility:hidden}
+  #login{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:var(--bg)}
+  .travado #login{display:grid}
+  .lg{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;gap:12px}
+  .lg h2{margin:0;font-size:21px;text-align:center}
+  .lg p{margin:0 0 4px;color:var(--mute);font-size:14px;text-align:center}
+  .lg label{font-size:13px;font-weight:600}
+  .lg input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink);margin-top:4px}
+  .lg button{margin-top:6px;padding:12px;border:0;border-radius:12px;background:var(--pri);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .lg button:disabled{opacity:.6}
+  .lg-erro{color:#C93B3B;font-size:13px;min-height:16px;text-align:center}
+  #btnSair{margin-left:12px;background:transparent;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+  #btnSair:hover{border-color:#E0AE52}
 </style>
 </head>
-<body>
+<body class="travado">
 <header class="topo"><div class="in">
   <div class="marca">Sēnsium Clinic<small>Área das sócias</small></div>
   <label class="busca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Ir para… (Ctrl K)" autocomplete="off"></label>
+  <button id="btnSair" type="button">Sair</button>
 </div></header>
 
 <main>
@@ -124,6 +139,17 @@
   </section>
   <p class="nada oculto" id="nada">Nada encontrado.</p>
 </main>
+
+<div id="login">
+  <form class="lg" id="lgForm">
+    <h2>Área das sócias</h2>
+    <p>Entre com o mesmo usuário e senha da gestão.</p>
+    <label>Usuário<input id="lgUser" type="text" autocapitalize="none" autocorrect="off" autocomplete="username" required></label>
+    <label>Senha<input id="lgSenha" type="password" autocomplete="current-password" required></label>
+    <div class="lg-erro" id="lgErro"></div>
+    <button id="lgBtn" type="submit">Entrar</button>
+  </form>
+</div>
 
 <dialog id="dlg">
   <form method="dialog" id="form">
@@ -212,7 +238,52 @@ q.addEventListener('keydown', e => {
   if(e.key === 'Enter'){ const a = document.querySelector('main a:not(.oculto):not(.sis.oculto a)'); if(a) window.open(a.href, '_blank'); }
   if(e.key === 'Escape'){ q.value=''; q.dispatchEvent(new Event('input')); q.blur(); }
 });
-addEventListener('keydown', e => { if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); q.focus(); } });
+addEventListener('keydown', e => { if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k' && !document.body.classList.contains('travado')){ e.preventDefault(); q.focus(); } });
+</script>
+<script>
+/* login: o mesmo da gestão (Supabase) e a mesma sessão salva, então entrar aqui já deixa a gestão logada */
+const SUPABASE_URL = 'https://vcygcxzextvgsufsdmjq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_h3eBSxlVdZ6ttM0b4WT1Aw_Bs-2-X9C';
+const SESS_KEY = 'sensi-sessao';
+const USUARIOS = {'sensi124':'vitoriaaabrendaa@gmail.com'};
+let SESSAO = null;
+try{ SESSAO = JSON.parse(localStorage.getItem(SESS_KEY)||'null'); }catch(e){}
+function guardarSessao(j){
+  SESSAO = j ? {access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Date.now() + ((j.expires_in||3600)-60)*1000, email:(j.user&&j.user.email)||(SESSAO&&SESSAO.email)||''} : null;
+  try{ SESSAO ? localStorage.setItem(SESS_KEY, JSON.stringify(SESSAO)) : localStorage.removeItem(SESS_KEY); }catch(e){}
+}
+async function authToken(corpo, tipo){
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${tipo}`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(corpo)});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error_description || j.msg || 'Não foi possível entrar.');
+  guardarSessao(j); return j;
+}
+async function sessaoValida(){
+  if(!SESSAO) return false;
+  if(Date.now() < SESSAO.expires_at) return true;
+  try{ await authToken({refresh_token:SESSAO.refresh_token}, 'refresh_token'); return true; }
+  catch(e){ guardarSessao(null); return false; }
+}
+const liberar = () => document.body.classList.remove('travado');
+sessaoValida().then(ok => ok ? liberar() : document.getElementById('lgUser').focus());
+document.getElementById('lgForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const b = document.getElementById('lgBtn'), er = document.getElementById('lgErro');
+  b.disabled = true; b.textContent = 'Entrando...'; er.textContent = '';
+  try{
+    const u = document.getElementById('lgUser').value.trim().toLowerCase();
+    await authToken({email: USUARIOS[u] || u, password: document.getElementById('lgSenha').value}, 'password');
+    document.getElementById('lgSenha').value = '';
+    liberar();
+  }catch(err){
+    er.textContent = /invalid/i.test(err.message) ? 'Usuário ou senha incorretos.' : err.message;
+  }
+  b.disabled = false; b.textContent = 'Entrar';
+});
+document.getElementById('btnSair').onclick = async () => {
+  try{ if(SESSAO) await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SESSAO.access_token}}); }catch(e){}
+  guardarSessao(null); location.reload();
+};
 </script>
 </body>
 </html>
